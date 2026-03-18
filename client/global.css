@@ -1,0 +1,291 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+
+    --primary: 262 83% 58%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 40%;
+
+    --accent: 262 83% 58%;
+    --accent-foreground: 240 5.9% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 240 5.9% 88%;
+    --input: 240 5.9% 90%;
+    --ring: 262 83% 58%;
+
+    --radius: 0.875rem;
+
+    --sidebar-background: 240 4.8% 95.9%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 262 83% 58%;
+  }
+
+  .dark {
+    --background: 250 47% 6%;
+    --foreground: 0 0% 92%;
+
+    --card: 250 45% 10%;
+    --card-foreground: 0 0% 92%;
+
+    --popover: 250 45% 10%;
+    --popover-foreground: 0 0% 92%;
+
+    --primary: 280 100% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 100% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 25% 35%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 280 95% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 250 35% 20%;
+    --input: 250 35% 15%;
+    --ring: 280 100% 60%;
+
+    --sidebar-background: 250 50% 8%;
+    --sidebar-foreground: 0 0% 88%;
+    --sidebar-primary: 280 100% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 100% 60%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 250 35% 18%;
+    --sidebar-ring: 280 100% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+    background-attachment: fixed;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background: linear-gradient(135deg, hsl(250 47% 6%) 0%, hsl(255 50% 8%) 25%, hsl(260 45% 10%) 50%, hsl(240 40% 7%) 75%, hsl(235 50% 6%) 100%);
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      radial-gradient(circle at 15% 35%, hsla(var(--primary), 0.12) 0%, transparent 50%),
+      radial-gradient(circle at 85% 85%, hsla(var(--secondary), 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 50% 0%, hsla(var(--primary), 0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .dark body::before {
+    background:
+      radial-gradient(circle at 15% 35%, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
+      radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.05) 0%, transparent 60%);
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/10 dark:bg-white/5 backdrop-blur-glass border border-white/20 dark:border-white/10 shadow-lg;
+  }
+
+  .glass-hover {
+    @apply bg-white/10 dark:bg-white/5 backdrop-blur-glass border border-white/20 dark:border-white/10 shadow-lg transition-all duration-300;
+  }
+
+  .glass-hover:hover {
+    @apply bg-white/20 dark:bg-white/10 border-white/30 dark:border-white/20 shadow-xl;
+  }
+
+  .glass-card {
+    @apply bg-white/10 dark:bg-white/5 backdrop-blur-xl border border-white/20 dark:border-white/10 rounded-3xl p-6 transition-all duration-500 shadow-xl;
+  }
+
+  .glass-premium {
+    @apply bg-white/15 dark:bg-white/10 backdrop-blur-2xl border border-white/30 dark:border-white/20 rounded-3xl p-8 transition-all duration-700 shadow-2xl;
+  }
+
+  .glass-card:hover {
+    @apply border-white/30 dark:border-white/20 shadow-xl scale-[1.01];
+  }
+
+  .dark .glass-card {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .premium-glow {
+    box-shadow: 0 0 20px hsla(var(--primary), 0.3), inset 0 0 20px hsla(var(--primary), 0.05);
+  }
+
+  .premium-shadow {
+    @apply shadow-2xl;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), 0 0 40px hsla(var(--primary), 0.05);
+  }
+
+  .dark .premium-shadow {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 40px hsla(var(--primary), 0.1);
+  }
+
+  /* Premium Animations */
+  @keyframes slide-in-left {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes slide-in-right {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+  }
+
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+
+  .animate-blob {
+    animation: blob 7s infinite alternate ease-in-out;
+  }
+
+  .animate-slide-in-left {
+    animation: slide-in-left 0.5s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.5s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.3s ease-out forwards;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .stagger-1 { animation-delay: 100ms; }
+  .stagger-2 { animation-delay: 200ms; }
+  .stagger-3 { animation-delay: 300ms; }
+
+  @keyframes scan {
+    0% { top: 0%; opacity: 0; }
+    50% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes reverse-spin {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+
+  .animate-scan {
+    position: absolute;
+    animation: scan 2s linear infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 8s linear infinite;
+  }
+
+  .animate-reverse-spin {
+    animation: reverse-spin 6s linear infinite;
+  }
+}
